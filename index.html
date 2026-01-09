@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //chapter 21 to 25//
+
+        // ===============================
+// Q1: Merge First & Last Name
+// ===============================
+let firstName = prompt("Enter first name:");
+let lastName = prompt("Enter last name:");
+let fullName = firstName + " " + lastName;
+
+document.write("<h3>Q1: Full Name Greeting</h3>");
+document.write("Hello " + fullName + "<br><br>");
+
+
+// ===============================
+// Q2: Favorite Mobile Phone Length
+// ===============================
+let mobile = prompt("Enter your favorite mobile phone model:");
+
+document.write("<h3>Q2: Mobile Model Length</h3>");
+document.write("Length of input: " + mobile.length + "<br><br>");
+
+
+// ===============================
+// Q3: Index of 'n' in Pakistani
+// ===============================
+let word1 = "Pakistani";
+
+document.write("<h3>Q3: Index of 'n'</h3>");
+document.write("Index of n: " + word1.indexOf("n") + "<br><br>");
+
+
+// ===============================
+// Q4: Last Index of 'l' in Hello World
+// ===============================
+let word2 = "Hello World";
+
+document.write("<h3>Q4: Last Index of 'l'</h3>");
+document.write("Last index of l: " + word2.lastIndexOf("l") + "<br><br>");
+
+
+// ===============================
+// Q5: Character at 3rd Index
+// ===============================
+document.write("<h3>Q5: Character at Index 3</h3>");
+document.write(word1.charAt(3) + "<br><br>");
+
+
+// ===============================
+// Q6: Concat Full Name
+// ===============================
+let fullName2 = firstName.concat(" ", lastName);
+
+document.write("<h3>Q6: Full Name using concat()</h3>");
+document.write("Hello " + fullName2 + "<br><br>");
+
+
+// ===============================
+// Q7: Replace Hyder with Islam
+// ===============================
+let city = "Hyderabad";
+
+document.write("<h3>Q7: City Replacement</h3>");
+document.write(city.replace("Hyder", "Islam") + "<br><br>");
+
+
+// ===============================
+// Q8: Replace and with &
+// ===============================
+let message = "Ali and Sami are best friends. They play cricket and football together.";
+
+document.write("<h3>Q8: Replace 'and'</h3>");
+document.write(message.replace(/and/g, "&") + "<br><br>");
+
+
+// ===============================
+// Q9: String to Number
+// ===============================
+let strNum = "472";
+let num = Number(strNum);
+
+document.write("<h3>Q9: String to Number</h3>");
+document.write("Value: " + num + "<br>");
+document.write("Type: " + typeof num + "<br><br>");
+
+
+// ===============================
+// Q10: Extract Domain Name
+// ===============================
+let url = prompt("Enter URL (e.g. www.facebook.com):");
+
+document.write("<h3>Q10: Domain Name</h3>");
+document.write("Domain: " + url.split(".")[1] + "<br><br>");
+
+
+// ===============================
+// Q11: Upper Case
+// ===============================
+let text1 = prompt("Enter text for uppercase:");
+
+document.write("<h3>Q11: Uppercase</h3>");
+document.write(text1.toUpperCase() + "<br><br>");
+
+
+// ===============================
+// Q12: Lower Case
+// ===============================
+let text2 = prompt("Enter text for lowercase:");
+
+document.write("<h3>Q12: Lowercase</h3>");
+document.write(text2.toLowerCase() + "<br><br>");
+
+
+// ===============================
+// Q13: Title Case
+// ===============================
+let text3 = prompt("Enter text for title case:");
+let titleCase = text3
+  .split(" ")
+  .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+  .join(" ");
+
+document.write("<h3>Q13: Title Case</h3>");
+document.write(titleCase + "<br><br>");
+
+
+// ===============================
+// Q14: Remove Dot
+// ===============================
+let numDot = 35.36;
+
+document.write("<h3>Q14: Remove Dot</h3>");
+document.write(numDot.toString().replace(".", "") + "<br><br>");
+
+
+// ===============================
+// Q15: a + b
+// ===============================
+let a = "3", b = "3";
+let x = a + b;
+
+document.write("<h3>Q15: a + b</h3>");
+document.write("x = " + x + "<br><br>");
+
+
+// ===============================
+// Q16: a - b
+// ===============================
+let y = a - b;
+
+document.write("<h3>Q16: a - b</h3>");
+document.write("y = " + y + "<br><br>");
+
+
+// ===============================
+// Q17: Username Validation
+// ===============================
+let username = prompt("Enter username:");
+let invalid = false;
+
+for (let i = 0; i < username.length; i++) {
+  let code = username.charCodeAt(i);
+  if (code === 33 || code === 44 || code === 46 || code === 64) {
+    invalid = true;
+    break;
+  }
+}
+
+if (invalid) {
+  alert("Please enter a valid username");
+}
+
+
+// ===============================
+// Q18: Search in Array
+// ===============================
+let items = ["cake", "apple pie", "cookie", "chips", "patties"];
+let search = prompt("Search item:").toLowerCase();
+
+document.write("<h3>Q18: Bakery Search</h3>");
+if (items.includes(search)) {
+  document.write(search + " is available<br><br>");
+} else {
+  document.write(search + " is not available<br><br>");
+}
+
+
+// ===============================
+// Q19: String Comparison
+// ===============================
+let s1 = prompt("Enter first string:");
+let s2 = prompt("Enter second string:");
+
+document.write("<h3>Q19: String Comparison</h3>");
+if (s1 > s2) document.write(s1 + " is greater<br><br>");
+else if (s1 < s2) document.write(s2 + " is greater<br><br>");
+else document.write("Both are equal<br><br>");
+
+
+// ===============================
+// Q20: Password Validation
+// ===============================
+let password = prompt("Enter password:");
+let hasAlpha = /[a-zA-Z]/.test(password);
+let hasNum = /[0-9]/.test(password);
+
+if (password.length < 6 || !hasAlpha || !hasNum || !isNaN(password[0])) {
+  alert("Invalid password");
+}
+
+
+// ===============================
+// Q21: String to Array
+// ===============================
+let university = "University of Karachi";
+let arr = university.split(" ");
+
+document.write("<h3>Q21: University Array</h3>");
+for (let i = 0; i < arr.length; i++) {
+  document.write(arr[i] + "<br>");
+}
+document.write("<br>");
+
+
+// ===============================
+// Q22: Last Character
+// ===============================
+let input = prompt("Enter any text:");
+
+document.write("<h3>Q22: Last Character</h3>");
+document.write(input.charAt(input.length - 1) + "<br><br>");
+
+
+// ===============================
+// Q23: Count 'the'
+// ===============================
+let sentence = "The quick brown fox jumps over the lazy dog";
+let count = sentence.toLowerCase().match(/the/g).length;
+
+document.write("<h3>Q23: Count 'the'</h3>");
+document.write("Occurrences: " + count + "<br><br>");
+
+
+// ===============================
+// Q24: Vowels & Consonants
+// ===============================
+let str = "Pakistan";
+let vowels = 0, consonants = 0;
+
+for (let i = 0; i < str.length; i++) {
+  if ("aeiouAEIOU".includes(str[i])) vowels++;
+  else consonants++;
+}
+
+document.write("<h3>Q24: Vowels & Consonants</h3>");
+document.write("Vowels: " + vowels + "<br>");
+document.write("Consonants: " + consonants);
+
+    </script>
+
+    <script>
+        //chaptwer 26 to 34//
+        // ===============================
+// Q1: Positive Integer Operations
+// ===============================
+let posInt = Number(prompt("Enter a positive integer:"));
+document.write("<h3>Q1: Positive Integer</h3>");
+document.write("Number: " + posInt + "<br>");
+document.write("Round off: " + Math.round(posInt) + "<br>");
+document.write("Floor: " + Math.floor(posInt) + "<br>");
+document.write("Ceil: " + Math.ceil(posInt) + "<br><br>");
+
+
+// ===============================
+// Q2: Negative Integer Operations
+// ===============================
+let negInt = Number(prompt("Enter a negative integer:"));
+document.write("<h3>Q2: Negative Integer</h3>");
+document.write("Number: " + negInt + "<br>");
+document.write("Round off: " + Math.round(negInt) + "<br>");
+document.write("Floor: " + Math.floor(negInt) + "<br>");
+document.write("Ceil: " + Math.ceil(negInt) + "<br><br>");
+
+
+// ===============================
+// Q3: Positive Floating Point
+// ===============================
+let posFloat = Number(prompt("Enter a positive floating number:"));
+document.write("<h3>Q3: Positive Float</h3>");
+document.write("Number: " + posFloat + "<br>");
+document.write("Round off: " + Math.round(posFloat) + "<br>");
+document.write("Floor: " + Math.floor(posFloat) + "<br>");
+document.write("Ceil: " + Math.ceil(posFloat) + "<br><br>");
+
+
+// ===============================
+// Q4: Negative Floating Point
+// ===============================
+let negFloat = Number(prompt("Enter a negative floating number:"));
+document.write("<h3>Q4: Negative Float</h3>");
+document.write("Number: " + negFloat + "<br>");
+document.write("Round off: " + Math.round(negFloat) + "<br>");
+document.write("Floor: " + Math.floor(negFloat) + "<br>");
+document.write("Ceil: " + Math.ceil(negFloat) + "<br><br>");
+
+
+// ===============================
+// Q5: Absolute Value
+// ===============================
+let absNum = Number(prompt("Enter a number for absolute value:"));
+document.write("<h3>Q5: Absolute Value</h3>");
+document.write("Absolute Value: " + Math.abs(absNum) + "<br><br>");
+
+
+// ===============================
+// Q6: Dice Simulation
+// ===============================
+let dice = Math.floor(Math.random() * 6) + 1;
+document.write("<h3>Q6: Dice Value</h3>");
+document.write("Dice: " + dice + "<br><br>");
+
+
+// ===============================
+// Q7: Coin Toss
+// ===============================
+let coin = Math.random() < 0.5 ? "Heads" : "Tails";
+document.write("<h3>Q7: Coin Toss</h3>");
+document.write(coin + "<br><br>");
+
+
+// ===============================
+// Q8: Random Number (1–100)
+// ===============================
+let rand100 = Math.floor(Math.random() * 100) + 1;
+document.write("<h3>Q8: Random Number</h3>");
+document.write(rand100 + "<br><br>");
+
+
+// ===============================
+// Q9: User Weight
+// ===============================
+let weight = prompt("Enter your weight:");
+document.write("<h3>Q9: Weight</h3>");
+document.write("Your weight is " + parseFloat(weight) + " kgs<br><br>");
+
+
+// ===============================
+// Q10: Secret Number
+// ===============================
+let secret = Math.floor(Math.random() * 10) + 1;
+let userGuess = Number(prompt("Guess a number between 1 and 10:"));
+
+if (userGuess === secret) {
+  alert("Congratulations! You guessed the secret number");
+}
+
+
+// ===============================
+// Q11: Current Date & Time
+// ===============================
+let now = new Date();
+document.write("<h3>Q11: Current Date & Time</h3>");
+document.write(now + "<br><br>");
+
+
+// ===============================
+// Q12: Current Month
+// ===============================
+let months = ["January","February","March","April","May","June","July",
+              "August","September","October","November","December"];
+alert("Current Month: " + months[now.getMonth()]);
+
+
+// ===============================
+// Q13: Current Day (3 letters)
+// ===============================
+let days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+alert("Today is: " + days[now.getDay()]);
+
+
+// ===============================
+// Q14: Fun Day
+// ===============================
+if (now.getDay() === 0 || now.getDay() === 6) {
+  document.write("<h3>Q14</h3>It's Fun day!<br><br>");
+}
+
+
+// ===============================
+// Q15: First or Last Days of Month
+// ===============================
+document.write("<h3>Q15</h3>");
+if (now.getDate() < 16) {
+  document.write("First fifteen days of the month<br><br>");
+} else {
+  document.write("Last days of the month<br><br>");
+}
+
+
+// ===============================
+// Q16: Minutes since Jan 1, 1970
+// ===============================
+let minutes = Math.floor(now.getTime() / (1000 * 60));
+document.write("<h3>Q16</h3>");
+document.write("Minutes since Jan 1, 1970: " + minutes + "<br><br>");
+
+
+// ===============================
+// Q17: AM or PM
+// ===============================
+alert(now.getHours() < 12 ? "It's AM" : "It's PM");
+
+
+// ===============================
+// Q18: Last Day of 2020
+// ===============================
+let laterDate = new Date(2020, 11, 31);
+document.write("<h3>Q18</h3>");
+document.write(laterDate + "<br><br>");
+
+
+// ===============================
+// Q19: Days since 1st Ramadan (June 18, 2015)
+// ===============================
+let ramadan = new Date("June 18, 2015");
+let diffDays = Math.floor((now - ramadan) / (1000 * 60 * 60 * 24));
+document.write("<h3>Q19</h3>");
+document.write(diffDays + " days have passed since 1st Ramadan<br><br>");
+
+
+// ===============================
+// Q20: Seconds since 2015
+// ===============================
+let ref2015 = new Date("Jan 1, 2015");
+let seconds = Math.floor((now - ref2015) / 1000);
+document.write("<h3>Q20</h3>");
+document.write("Seconds passed since 2015: " + seconds + "<br><br>");
+
+
+// ===============================
+// Q21: Date 1 Hour Ahead
+// ===============================
+let future = new Date();
+future.setHours(future.getHours() + 1);
+document.write("<h3>Q21</h3>");
+document.write(future + "<br><br>");
+
+
+// ===============================
+// Q22: Date 100 Years Back
+// ===============================
+let past = new Date();
+past.setFullYear(past.getFullYear() - 100);
+alert("100 years back: " + past);
+
+
+// ===============================
+// Q23: Birth Year
+// ===============================
+let age = Number(prompt("Enter your age:"));
+document.write("<h3>Q23</h3>");
+document.write("Your birth year is " + (now.getFullYear() - age) + "<br><br>");
+
+
+// ===============================
+// Q24: K-Electric Bill
+// ===============================
+let customerName = "Ali Khan";
+let units = 410;
+let chargesPerUnit = 16;
+let lateSurcharge = 350;
+
+let netAmount = units * chargesPerUnit;
+let grossAmount = netAmount + lateSurcharge;
+
+document.write("<h3>Q24: K-Electric Bill</h3>");
+document.write("Customer Name: " + customerName + "<br>");
+document.write("Current Month: " + months[now.getMonth()] + "<br>");
+document.write("Units: " + units + "<br>");
+document.write("Charges per Unit: " + chargesPerUnit.toFixed(2) + "<br>");
+document.write("Net Amount: " + netAmount.toFixed(2) + "<br>");
+document.write("Late Surcharge: " + lateSurcharge.toFixed(2) + "<br>");
+document.write("Gross Amount: " + grossAmount.toFixed(2));
+
+    </script>
+</body>
+</html>
